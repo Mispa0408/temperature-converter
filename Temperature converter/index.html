@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+
+    background:linear-gradient(to right,#00c6ff,#0072ff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:400px;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+input, select, button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+button{
+    background:#28a745;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+#result{
+    margin-top:20px;
+    text-align:center;
+    font-size:22px;
+    color:#222;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Temperature Converter</h1>
+    <input type="number" id="temp" placeholder="Enter Temperature">
+    <select id="choice">
+        <option value="1">Celsius to Fahrenheit</option>
+        <option value="2">Fahrenheit to Celsius</option>
+        <option value="3">Celsius to Kelvin</option>
+    </select>
+    <button onclick="convertTemp()">Convert</button>
+
+    <div id="result">Result</div>
+</div>
+
+<script>
+
+function convertTemp()
+{
+    let temp = document.getElementById("temp").value;
+    let choice = document.getElementById("choice").value;
+    let answer = "";
+
+    if(temp == "")
+    {
+        document.getElementById("result").innerHTML = "Enter Value";
+        return;
+    }
+    temp = parseFloat(temp);
+
+    if(choice == "1")
+    {
+        answer = (temp * 9/5) + 32;
+        document.getElementById("result").innerHTML = answer.toFixed(2) + " °F";
+    }
+    else if(choice == "2")
+    {
+        answer = (temp - 32) * 5/9;
+        document.getElementById("result").innerHTML = answer.toFixed(2) + " °C";
+    }
+    else if(choice == "3")
+    {
+        answer = temp + 273.15;
+        document.getElementById("result").innerHTML = answer.toFixed(2) + " K";
+    }
+}
+
+</script>
+
+</body>
+</html>
